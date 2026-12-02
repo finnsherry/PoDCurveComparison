@@ -1,6 +1,6 @@
 [![DOI](https://zenodo.org/badge/1279255636.svg)](https://doi.org/10.5281/zenodo.21771170)
 # About
-Code and data accompanying "A Statistical Approach for Evaluation of Automated Visual Crack Detection Using Probability of Detection" [[1]](#1).
+Code and data accompanying "Evaluation of AI-based Visual Crack Detection in Steel Bridges Using Probability of Detection" [[1]](#1).
 
 # Inspection method comparison framework
 The primary contribution of [[1]](#1) is a framework to allow for the quantitative comparison of different inspection methods for e.g. crack detection in steel bridges. In the next sections, we 
@@ -16,6 +16,8 @@ The notebooks in this repository (described below) determine PoD curves from ins
 The column `length_mm` gives the length of the crack in millimetres; `length_pix` gives the length of the crack in pixels; `tp_probs` gives the detection score of any bounding box considered sufficiently close to the ground truth bounding box; `fp_probs` gives the detection score of any bounding box considered sufficiently far away from the ground truth bounding box; `Detection_hit_miss` gives the highest detection score among all of the bounding box considered sufficiently close to the ground truth bounding box.
 
 In the showcase of our method, we apply a computer vision based crack detection method to images from the "Cracks in Steel Bridges" (CSB) dataset [[2]](#2).
+This method is described in the `Faster-RCNN/` directory.
+
 We investigate the influence of image resolution using a binning approach, which requires ~60 samples in each bin for a good quality fit.
 `pod_data_original.xlsx` contains the detection results of the computer vision method on CSB images with known crack length, as well as versions that have been downsampled by a factor 2 and factor 4.
 `bin_dataset.py` takes a single version of each image in such a way that each of the bins contains ~60 samples.
@@ -39,10 +41,10 @@ The experimental results in [[1]](#1) were achieved using:
 # Cite
 If you use this code in your own work, please cite our paper:
 
-<a id="1">[1]</a> Kompanets, A., Sherry, F.M., Duits, R., Leonetti, D., Snijder, H.H. "A Statistical Approach for Evaluation of Automated Visual Crack Detection Using Probability of Detection." arXiv preprint (2026). https://doi.org/10.48550/arXiv.2608.17726
+<a id="1">[1]</a> Kompanets, A., Sherry, F.M., Duits, R., Leonetti, D., Snijder, H.H. "Evaluation of AI-based Visual Crack Detection in Steel Bridges Using Probability of Detection." arXiv preprint (2026). https://doi.org/10.48550/arXiv.2608.17726
 ```
-@article{Kompanets2026StatisticalDetection,
-  title       = {A Statistical Approach for Evaluation of Automated Visual Crack Detection Using Probability of Detection},
+@article{Kompanets2026EvaluationDetection,
+  title       = {Evaluation of {AI}-based Visual Crack Detection in Steel Bridges Using Probability of Detection},
   author      = {Kompanets, Andrii and Sherry, Finn M. and Duits, Remco and Leonetti, Davide and Snijder, H.H. (Bert)},
   journal     = {arXiv preprint},
   year        = {2026},
